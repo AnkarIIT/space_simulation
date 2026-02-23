@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Space Simulation Engine</title>
+    <meta name="description"
+        content="A cinematic-grade N-body space simulation with HDR rendering, atmospheric scattering, and rocket physics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- HUD -->
+    <div id="hud">
+        <!-- Info Panel -->
+        <div id="info" class="glass">
+            <h1 id="planet-name">Earth</h1>
+            <div class="stats">
+                <div class="stat-row"><span class="label">Velocity</span><span id="velocity" class="value">0</span><span
+                        class="unit">km/s</span></div>
+                <div class="stat-row"><span class="label">Distance</span><span id="distance" class="value">0</span><span
+                        class="unit">Mkm</span></div>
+                <div class="stat-row"><span class="label">Escape Vel</span><span id="escape-vel"
+                        class="value">0</span><span class="unit">km/s</span></div>
+            </div>
+        </div>
+
+        <!-- Scientific Panel -->
+        <div id="scientific-panel" class="glass">
+            <h3>Orbital Parameters</h3>
+            <pre id="orbital-params" class="mono-block">—</pre>
+        </div>
+
+        <!-- Educational Panel -->
+        <div id="educational-panel" class="glass" style="display:none;">
+            <h3>About This World</h3>
+            <p id="description" class="desc-text"></p>
+        </div>
+
+        <!-- Time Controls -->
+        <div class="glass compact">
+            <h3>Time Dilation</h3>
+            <div class="slider-row">
+                <input type="range" id="time-slider" min="0" max="5000" value="1" step="0.5">
+                <span id="time-val" class="mono">1×</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="glass compact">
+            <h3>Controls</h3>
+            <div class="btn-grid">
+                <button onclick="setCameraMode('free')">Free Roam</button>
+                <button onclick="toggleTrajectories()">Trails</button>
+                <button onclick="toggleLagrange()">Lagrange</button>
+                <button onclick="toggleEclipse()">Eclipse</button>
+            </div>
+            <select id="follow-select" onchange="followPlanet(this.value)">
+                <option value="">Follow…</option>
+            </select>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="glass compact mode-switcher">
+            <button class="mode-btn active-mode" data-mode="scientific" onclick="setUIMode('scientific')">SCI</button>
+            <button class="mode-btn" data-mode="educational" onclick="setUIMode('educational')">EDU</button>
+            <button class="mode-btn" data-mode="free" onclick="setUIMode('free')">FREE</button>
+        </div>
+
+        <!-- Spawn Panel -->
+        <div class="glass compact">
+            <h3>Spawn Object</h3>
+            <input type="text" id="obj-name" placeholder="Name" class="input-field">
+            <input type="number" id="obj-mass" placeholder="Mass (kg)" class="input-field">
+            <button onclick="spawnObject()">Spawn</button>
+        </div>
+
+        <!-- Spacecraft -->
+        <div class="glass compact">
+            <h3>🚀 Spacecraft</h3>
+            <div class="slider-row">
+                <label>Thrust</label>
+                <input type="range" id="thrust-power" min="5" max="100" value="30" step="1">
+            </div>
+            <button onclick="launchSpacecraft()" class="launch-btn">Launch from Earth</button>
+        </div>
+    </div>
+
+    <!-- Vignette overlay -->
+    <div id="overlay"></div>
+
+    <!-- Render canvas -->
+    <canvas id="canvas"></canvas>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
